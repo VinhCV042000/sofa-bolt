@@ -1,3 +1,13 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <rect width="180" height="180" rx="44" fill="#193D35"/>
+  <circle cx="90" cy="90" r="58" stroke="#E6B64E" stroke-width="3" stroke-dasharray="3 7"/>
+  <path d="M91 137C90 105 93 76 103 43" stroke="#F7F2E7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M98 62C79 62 69 54 68 42C84 40 95 47 98 62Z" fill="#E6B64E"/>
+  <path d="M94 81C76 80 66 73 64 61C80 59 91 66 94 81Z" fill="#E6B64E"/>
+  <path d="M91 100C73 100 62 93 60 81C77 78 88 85 91 100Z" fill="#E6B64E"/>
+  <path d="M97 61C113 57 124 48 124 36C109 37 100 45 97 61Z" fill="#F7F2E7"/>
+  <path d="M94 80C111 77 121 69 122 57C106 58 97 66 94 80Z" fill="#F7F2E7"/>
+  <path d="M91 99C108 96 118 88 119 76C103 77 94 85 91 99Z" fill="#F7F2E7"/>
+  <path d="M90 137C80 145 70 145 61 141" stroke="#E6B64E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M90 137C100 145 110 145 119 141" stroke="#E6B64E" stroke-width="5" stroke-linecap="round"/>
 </svg>

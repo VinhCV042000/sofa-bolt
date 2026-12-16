@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from 'react';
 
 import { modules as discoveredModules } from './.generated/mockup-components';
+import BanhDaHomepage from './components/mockups/banh-da-home/BanhDaHomepage';
 
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 
@@ -140,7 +141,7 @@ function App() {
     );
   }
 
-  return <Gallery />;
+  return <BanhDaHomepage />;
 }
 
 export default App;

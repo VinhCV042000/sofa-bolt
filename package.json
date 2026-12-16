@@ -113,6 +113,8 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@lovable.dev/vite-plugin-dev-server-bridge": "^1.0.2",
+    "@lovable.dev/vite-plugin-hmr-gate": "^1.8.3",
     "@types/autosuggest-highlight": "^3.2.3",
     "@types/node": "^22.4.2",
     "@types/nprogress": "^0.2.3",
