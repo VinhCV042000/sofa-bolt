@@ -14,505 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
-      audit_logs: {
+      sofa2_admin_emails: {
         Row: {
-          action: string
           created_at: string
-          id: string
-          new_data: Json | null
-          old_data: Json | null
-          performed_by: string | null
-          record_id: string | null
-          table_name: string
+          email: string
         }
         ComputedFields: never
         Insert: {
-          action: string
           created_at?: string
-          id?: string
-          new_data?: Json | null
-          old_data?: Json | null
-          performed_by?: string | null
-          record_id?: string | null
-          table_name: string
+          email: string
         }
         Update: {
-          action?: string
           created_at?: string
-          id?: string
-          new_data?: Json | null
-          old_data?: Json | null
-          performed_by?: string | null
-          record_id?: string | null
-          table_name?: string
+          email?: string
         }
         Relationships: []
       }
-      clients: {
+      sofa2_dealer_profiles: {
         Row: {
-          company: string | null
+          clerk_user_id: string | null
           created_at: string
-          created_by: string | null
           email: string | null
           id: string
+          level: string | null
           name: string
-          notes: string | null
-          org_id: string | null
-          phone: string | null
+          portal_access: boolean
+          profile: NonNullable<Json>
+          region: string | null
+          status: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
-          company?: string | null
+          clerk_user_id?: string | null
           created_at?: string
-          created_by?: string | null
+          email?: string | null
+          id: string
+          level?: string | null
+          name: string
+          portal_access?: boolean
+          profile?: NonNullable<Json>
+          region?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          clerk_user_id?: string | null
+          created_at?: string
           email?: string | null
           id?: string
-          name: string
-          notes?: string | null
-          org_id?: string | null
-          phone?: string | null
-          updated_at?: string
-        }
-        Update: {
-          company?: string | null
-          created_at?: string
-          created_by?: string | null
-          email?: string | null
-          id?: string
+          level?: string | null
           name?: string
-          notes?: string | null
-          org_id?: string | null
-          phone?: string | null
+          portal_access?: boolean
+          profile?: NonNullable<Json>
+          region?: string | null
+          status?: string | null
           updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "clients_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      departments: {
-        Row: {
-          created_at: string
-          id: string
-          name: string
-          org_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          id?: string
-          name: string
-          org_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          name?: string
-          org_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "departments_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      line_items: {
-        Row: {
-          amount: number | null
-          created_at: string
-          description: string
-          discount: number | null
-          id: string
-          proposal_id: string
-          quantity: number
-          rate: number
-          sort_order: number
-        }
-        ComputedFields: never
-        Insert: {
-          amount?: never
-          created_at?: string
-          description: string
-          discount?: number | null
-          id?: string
-          proposal_id: string
-          quantity?: number
-          rate?: number
-          sort_order?: number
-        }
-        Update: {
-          amount?: never
-          created_at?: string
-          description?: string
-          discount?: number | null
-          id?: string
-          proposal_id?: string
-          quantity?: number
-          rate?: number
-          sort_order?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "line_items_proposal_id_fkey"
-            columns: ["proposal_id"]
-            isOneToOne: false
-            referencedRelation: "proposals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      organizations: {
-        Row: {
-          address: string | null
-          brand_font: string | null
-          brand_primary_color: string | null
-          brand_secondary_color: string | null
-          created_at: string
-          id: string
-          industry: string | null
-          logo_url: string | null
-          name: string
-          phone: string | null
-          updated_at: string
-          website: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          address?: string | null
-          brand_font?: string | null
-          brand_primary_color?: string | null
-          brand_secondary_color?: string | null
-          created_at?: string
-          id?: string
-          industry?: string | null
-          logo_url?: string | null
-          name?: string
-          phone?: string | null
-          updated_at?: string
-          website?: string | null
-        }
-        Update: {
-          address?: string | null
-          brand_font?: string | null
-          brand_primary_color?: string | null
-          brand_secondary_color?: string | null
-          created_at?: string
-          id?: string
-          industry?: string | null
-          logo_url?: string | null
-          name?: string
-          phone?: string | null
-          updated_at?: string
-          website?: string | null
         }
         Relationships: []
       }
-      profiles: {
+      sofa2_dealer_records: {
         Row: {
-          avatar_url: string | null
           created_at: string
-          department_id: string | null
-          full_name: string | null
-          id: string
-          org_id: string | null
+          data: NonNullable<Json>
+          dealer_id: string | null
+          id: number
+          module: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: NonNullable<Json>
+          dealer_id?: string | null
+          id?: number
+          module: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          dealer_id?: string | null
+          id?: number
+          module?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sofa2_dealer_records_dealer_id_fkey"
+            columns: ["dealer_id"]
+            isOneToOne: false
+            referencedRelation: "sofa2_dealer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sofa2_seo_modules: {
+        Row: {
+          module: string
+          rows: NonNullable<Json>
           updated_at: string
-          user_id: string
         }
         ComputedFields: never
         Insert: {
-          avatar_url?: string | null
-          created_at?: string
-          department_id?: string | null
-          full_name?: string | null
-          id?: string
-          org_id?: string | null
+          module: string
+          rows?: NonNullable<Json>
           updated_at?: string
-          user_id: string
         }
         Update: {
-          avatar_url?: string | null
-          created_at?: string
-          department_id?: string | null
-          full_name?: string | null
-          id?: string
-          org_id?: string | null
+          module?: string
+          rows?: NonNullable<Json>
           updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "profiles_department_id_fkey"
-            columns: ["department_id"]
-            isOneToOne: false
-            referencedRelation: "departments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "profiles_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      proposal_events: {
-        Row: {
-          created_at: string
-          event_type: string
-          id: string
-          ip_address: string | null
-          metadata: Json | null
-          proposal_id: string
-          user_agent: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          event_type: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          proposal_id: string
-          user_agent?: string | null
-        }
-        Update: {
-          created_at?: string
-          event_type?: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          proposal_id?: string
-          user_agent?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "proposal_events_proposal_id_fkey"
-            columns: ["proposal_id"]
-            isOneToOne: false
-            referencedRelation: "proposals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      proposal_versions: {
-        Row: {
-          content: NonNullable<Json>
-          created_at: string
-          id: string
-          pricing: NonNullable<Json>
-          proposal_id: string
-          version_number: number
-        }
-        ComputedFields: never
-        Insert: {
-          content?: NonNullable<Json>
-          created_at?: string
-          id?: string
-          pricing?: NonNullable<Json>
-          proposal_id: string
-          version_number: number
-        }
-        Update: {
-          content?: NonNullable<Json>
-          created_at?: string
-          id?: string
-          pricing?: NonNullable<Json>
-          proposal_id?: string
-          version_number?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "proposal_versions_proposal_id_fkey"
-            columns: ["proposal_id"]
-            isOneToOne: false
-            referencedRelation: "proposals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      proposals: {
-        Row: {
-          client_id: string | null
-          content: NonNullable<Json>
-          created_at: string
-          department_id: string | null
-          discount_total: number | null
-          id: string
-          notes: string | null
-          org_id: string | null
-          pricing: NonNullable<Json>
-          share_expires_at: string | null
-          share_id: string | null
-          share_password_hash: string | null
-          status: Database["public"]["Enums"]["proposal_status"]
-          subtotal: number | null
-          tax_rate: number | null
-          template_id: string | null
-          title: string
-          total: number | null
-          updated_at: string
-          user_id: string
-          valid_until: string | null
-          version_number: number
-        }
-        ComputedFields: never
-        Insert: {
-          client_id?: string | null
-          content?: NonNullable<Json>
-          created_at?: string
-          department_id?: string | null
-          discount_total?: number | null
-          id?: string
-          notes?: string | null
-          org_id?: string | null
-          pricing?: NonNullable<Json>
-          share_expires_at?: string | null
-          share_id?: string | null
-          share_password_hash?: string | null
-          status?: Database["public"]["Enums"]["proposal_status"]
-          subtotal?: number | null
-          tax_rate?: number | null
-          template_id?: string | null
-          title?: string
-          total?: number | null
-          updated_at?: string
-          user_id: string
-          valid_until?: string | null
-          version_number?: number
-        }
-        Update: {
-          client_id?: string | null
-          content?: NonNullable<Json>
-          created_at?: string
-          department_id?: string | null
-          discount_total?: number | null
-          id?: string
-          notes?: string | null
-          org_id?: string | null
-          pricing?: NonNullable<Json>
-          share_expires_at?: string | null
-          share_id?: string | null
-          share_password_hash?: string | null
-          status?: Database["public"]["Enums"]["proposal_status"]
-          subtotal?: number | null
-          tax_rate?: number | null
-          template_id?: string | null
-          title?: string
-          total?: number | null
-          updated_at?: string
-          user_id?: string
-          valid_until?: string | null
-          version_number?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "proposals_client_id_fkey"
-            columns: ["client_id"]
-            isOneToOne: false
-            referencedRelation: "clients"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "proposals_department_id_fkey"
-            columns: ["department_id"]
-            isOneToOne: false
-            referencedRelation: "departments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "proposals_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "proposals_template_id_fkey"
-            columns: ["template_id"]
-            isOneToOne: false
-            referencedRelation: "templates"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      templates: {
-        Row: {
-          category: Database["public"]["Enums"]["template_category"]
-          created_at: string
-          default_pricing_items: NonNullable<Json>
-          description: string | null
-          id: string
-          is_default: boolean
-          name: string
-          org_id: string | null
-          sections: NonNullable<Json>
-          updated_at: string
-          user_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          category?: Database["public"]["Enums"]["template_category"]
-          created_at?: string
-          default_pricing_items?: NonNullable<Json>
-          description?: string | null
-          id?: string
-          is_default?: boolean
-          name: string
-          org_id?: string | null
-          sections?: NonNullable<Json>
-          updated_at?: string
-          user_id?: string | null
-        }
-        Update: {
-          category?: Database["public"]["Enums"]["template_category"]
-          created_at?: string
-          default_pricing_items?: NonNullable<Json>
-          description?: string | null
-          id?: string
-          is_default?: boolean
-          name?: string
-          org_id?: string | null
-          sections?: NonNullable<Json>
-          updated_at?: string
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "templates_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      user_roles: {
-        Row: {
-          id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
-        Update: {
-          id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
         }
         Relationships: []
       }
@@ -521,29 +130,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_user_org_id: { Args: { _user_id: string }; Returns: string }
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
-      hash_share_password: { Args: { _password: string }; Returns: string }
-      verify_share_password: {
-        Args: { _password: string; _share_id: string }
-        Returns: boolean
-      }
+      [_ in never]: never
     }
     Enums: {
-      app_role: "admin" | "manager" | "agent"
-      proposal_status: "draft" | "sent" | "viewed" | "accepted" | "rejected"
-      template_category:
-        | "web_design"
-        | "consulting"
-        | "development"
-        | "marketing"
-        | "general"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -670,16 +260,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      app_role: ["admin", "manager", "agent"],
-      proposal_status: ["draft", "sent", "viewed", "accepted", "rejected"],
-      template_category: [
-        "web_design",
-        "consulting",
-        "development",
-        "marketing",
-        "general",
-      ],
-    },
+    Enums: {},
   },
 } as const
