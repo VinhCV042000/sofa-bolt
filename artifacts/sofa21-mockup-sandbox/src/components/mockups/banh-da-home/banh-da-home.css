@@ -254,8 +254,12 @@
 .bd-contact-form { border: 1px solid rgba(251,242,223,.25); padding: 25px 26px 22px; background: rgba(255,255,255,.035); }
 .bd-form-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; color: #e6b64e; font-size: 8px; font-weight: 850; letter-spacing: .16em; }
 .bd-contact-form label { display: block; margin: 13px 0 6px; color: rgba(251,242,223,.74); font-size: 9px; }
-.bd-contact-form input { width: 100%; height: 42px; border: 1px solid rgba(251,242,223,.23); border-radius: 0; padding: 0 11px; background: rgba(255,255,255,.045); color: #fff8e8; font-size: 10px; }
-.bd-contact-form input::placeholder { color: rgba(251,242,223,.4); }
+.bd-contact-form input,
+.bd-contact-form textarea { width: 100%; border: 1px solid rgba(251,242,223,.23); border-radius: 0; padding: 11px; background: rgba(255,255,255,.045); color: #fff8e8; font-size: 10px; }
+.bd-contact-form input { height: 42px; padding-top: 0; padding-bottom: 0; }
+.bd-contact-form textarea { min-height: 82px; resize: vertical; line-height: 1.6; }
+.bd-contact-form input::placeholder,
+.bd-contact-form textarea::placeholder { color: rgba(251,242,223,.4); }
 .bd-button-cream { width: 100%; min-height: 46px; justify-content: space-between; margin-top: 19px; background: var(--bd-paper); color: var(--bd-ink) !important; }
 .bd-button-cream:hover { background: var(--bd-gold); }
 .bd-form-hint { margin: 12px 0 0; color: rgba(251,242,223,.46); font-size: 8px; line-height: 1.6; }

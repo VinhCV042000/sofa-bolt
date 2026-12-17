@@ -50,7 +50,7 @@ export function AnimateText({
   const isInView = useInView(ref, { once, amount });
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
 
     const show = () => {
       if (repeatDelay) {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -73,7 +73,7 @@ const products = [
     id: 'banh-da-gao',
     name: 'Bánh đa gạo nướng',
     note: 'Thơm giòn · dùng ăn vặt hoặc ăn kèm',
-    tag: 'Được yêu thích',
+    tag: 'Bánh quê',
     price: 'Từ 35.000₫',
     image: featuredImage,
     keywords: 'bánh đa gạo nướng giòn thơm',
@@ -82,7 +82,7 @@ const products = [
     id: 'banh-trang-mong',
     name: 'Bánh tráng mỏng',
     note: 'Mềm dai · cuốn rau, thịt và món chấm',
-    tag: 'Dễ kết hợp',
+    tag: 'Bánh cuốn',
     price: 'Từ 29.000₫',
     image: heroImage,
     keywords: 'bánh tráng mỏng cuốn mềm dai',
@@ -91,7 +91,7 @@ const products = [
     id: 'banh-da-me',
     name: 'Bánh đa mè rang',
     note: 'Bùi thơm · chút mè cho vị thêm vui',
-    tag: 'Vị thân quen',
+    tag: 'Mè rang',
     price: 'Từ 39.000₫',
     image: craftImage,
     keywords: 'bánh đa mè rang bùi thơm',
@@ -186,8 +186,30 @@ export default function BanhDaHomepage() {
   const [interest, setInterest] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [messageSent, setMessageSent] = useState(false);
+  const recipeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const recipeCloseRef = useRef<HTMLButtonElement | null>(null);
   const currentSlide = slides[activeSlide];
+
+  useEffect(() => {
+    if (!recipeOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    recipeCloseRef.current?.focus();
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setRecipeOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      document.body.style.overflow = previousOverflow;
+      recipeTriggerRef.current?.focus();
+    };
+  }, [recipeOpen]);
 
   const results = useMemo(() => {
     const normalizedQuery = normalizeText(query.trim());
@@ -228,6 +250,12 @@ export default function BanhDaHomepage() {
     setMessageSent(true);
     setName('');
     setEmail('');
+    setMessage('');
+  };
+
+  const openRecipe = () => {
+    recipeTriggerRef.current = document.activeElement as HTMLButtonElement;
+    setRecipeOpen(true);
   };
 
   const changeSlide = (direction: number) => {
@@ -507,7 +535,7 @@ export default function BanhDaHomepage() {
             <h2>Bánh tráng<br /><em>nướng giòn rụm.</em></h2>
             <p className="bd-recipe-description">Một chiếc bánh, chút trứng, hành và topping bạn thích — làm nhanh, ăn nóng, vui cả nhà.</p>
             <div className="bd-recipe-stats"><span><Clock3 size={16} /> 15 phút</span><i /> <span><ChefHat size={17} /> Dễ làm</span><i /> <span>2 phần ăn</span></div>
-            <button className="bd-button bd-button-red" type="button" onClick={() => setRecipeOpen(true)}>
+            <button ref={recipeTriggerRef} className="bd-button bd-button-red" type="button" onClick={openRecipe}>
               Xem công thức <ArrowRight size={17} />
             </button>
             <p className="bd-recipe-footnote">Có thể thay đổi topping theo khẩu vị gia đình.</p>
@@ -526,14 +554,16 @@ export default function BanhDaHomepage() {
             <div className="bd-form-heading"><span>GỬI LỜI NHẮN</span><Send size={17} /></div>
             {interest && <div className="bd-interest-chip">Đang quan tâm: <strong>{interest}</strong><button type="button" onClick={() => setInterest('')} aria-label="Xóa nội dung quan tâm"><X size={14} /></button></div>}
             <label htmlFor="bd-contact-name">Tên bạn</label>
-            <input id="bd-contact-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Tên gọi thân thương" required />
+            <input id="bd-contact-name" value={name} onChange={(event) => { setName(event.target.value); setMessageSent(false); }} placeholder="Tên gọi thân thương" required />
             <label htmlFor="bd-contact-email">Email để hồi âm</label>
-            <input id="bd-contact-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="ban@vidu.vn" required />
+            <input id="bd-contact-email" type="email" value={email} onChange={(event) => { setEmail(event.target.value); setMessageSent(false); }} placeholder="ban@vidu.vn" required />
+            <label htmlFor="bd-contact-message">Lời nhắn của bạn</label>
+            <textarea id="bd-contact-message" value={message} onChange={(event) => { setMessage(event.target.value); setMessageSent(false); }} placeholder="Bạn muốn hỏi hoặc chia sẻ điều gì?" rows={3} required />
             <button className="bd-button bd-button-cream" type="submit">
               Gửi lời nhắn <ArrowRight size={16} />
             </button>
             {messageSent && <p className="bd-form-success" role="status"><Check size={16} /> Đã ghi nhận trong bản xem trước. Form này chưa gửi dữ liệu lên máy chủ.</p>}
-            <p className="bd-form-hint">Bản xem trước: biểu mẫu chưa kết nối hệ thống nhận liên hệ.</p>
+            <p className="bd-form-hint">Bản xem trước: biểu mẫu chưa gửi hoặc lưu thông tin liên hệ.</p>
           </form>
         </section>
       </main>
@@ -558,11 +588,11 @@ export default function BanhDaHomepage() {
 
       {recipeOpen && (
         <div className="bd-modal-backdrop" role="presentation" onClick={() => setRecipeOpen(false)}>
-          <section className="bd-recipe-modal" role="dialog" aria-modal="true" aria-labelledby="bd-recipe-modal-title" onClick={(event) => event.stopPropagation()}>
-            <button className="bd-modal-close" type="button" onClick={() => setRecipeOpen(false)} aria-label="Đóng công thức"><X size={20} /></button>
+          <section className="bd-recipe-modal" role="dialog" aria-modal="true" aria-labelledby="bd-recipe-modal-title" aria-describedby="bd-recipe-modal-description" onClick={(event) => event.stopPropagation()}>
+            <button ref={recipeCloseRef} className="bd-modal-close" type="button" onClick={() => setRecipeOpen(false)} aria-label="Đóng công thức"><X size={20} /></button>
             <div className="bd-modal-kicker">SỔ TAY MÓN NGON · 15 PHÚT</div>
             <h2 id="bd-recipe-modal-title">Bánh tráng nướng<br /><em>giòn rụm.</em></h2>
-            <p className="bd-modal-intro">Công thức gợi ý cho 2 phần ăn — gia giảm nguyên liệu tùy khẩu vị nhà mình.</p>
+            <p className="bd-modal-intro" id="bd-recipe-modal-description">Công thức gợi ý cho 2 phần ăn — gia giảm nguyên liệu tùy khẩu vị nhà mình.</p>
             <div className="bd-modal-columns">
               <div><h3>Chuẩn bị</h3><ul><li>2 miếng bánh tráng</li><li>1 quả trứng gà</li><li>Hành lá và topping tùy thích</li><li>Một chút dầu ăn, gia vị</li></ul></div>
               <div><h3>Cách làm</h3><ol><li>Làm nóng chảo hoặc vỉ nướng ở lửa nhỏ.</li><li>Đặt bánh tráng lên, thêm trứng và dàn đều.</li><li>Rắc hành, topping; nướng đến khi bánh giòn.</li><li>Gấp bánh lại, dùng nóng cùng nước chấm yêu thích.</li></ol></div>
