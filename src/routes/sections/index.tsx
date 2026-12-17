@@ -870,6 +870,7 @@ const Sofa19Page = lazy(() => import('src/pages/sofa19'));
 const Sofa20Page = lazy(() => import('src/pages/sofa20'));
 const Sofa20PagesPage = lazy(() => import('src/pages/sofa20-pages'));
 const Sofa21Page = lazy(() => import('src/pages/sofa21'));
+const BanhDaPage = lazy(() => import('src/pages/banh-da'));
 const Sofa21PagesPage = lazy(() => import('src/pages/sofa21-pages'));
 const Sofa19PagesPage = lazy(() => import('src/pages/sofa19-pages'));
 
@@ -1122,6 +1123,14 @@ export function Router() {
           <MainLayout data={{ nav: sofa20PagesNavData }}>
             <Sofa20PagesPage />
           </MainLayout>
+        </Suspense>
+      ),
+    },
+    {
+      path: '/banh-da',
+      element: (
+        <Suspense fallback={<SplashScreen />}>
+          <BanhDaPage />
         </Suspense>
       ),
     },
