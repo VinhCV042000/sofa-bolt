@@ -14,6 +14,86 @@ export type Database = {
   }
   public: {
     Tables: {
+      banh_da_contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          interest: string
+          message: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          interest?: string
+          message: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          interest?: string
+          message?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      banh_da_home_blocks: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image: string
+          link_href: string
+          link_label: string
+          price: string
+          section: string
+          sort_order: number
+          status: string
+          subtitle: string
+          tag: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image?: string
+          link_href?: string
+          link_label?: string
+          price?: string
+          section: string
+          sort_order?: number
+          status?: string
+          subtitle?: string
+          tag?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image?: string
+          link_href?: string
+          link_label?: string
+          price?: string
+          section?: string
+          sort_order?: number
+          status?: string
+          subtitle?: string
+          tag?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       cohost_invitations: {
         Row: {
           accepted_at: string | null

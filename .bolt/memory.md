@@ -2,31 +2,33 @@
 
 ## Product intent & audience
 
-- User is building a Vietnamese rice paper/crisp cracker ("bánh tráng / bánh đa") product-line website, driven by module design docs (`docs-banh-da-banh-trang/modules/MOD-xx.md`).
-- Workflow: user provides a module doc → assistant analyzes existing source and implements the screen (CRUD or page) per module.
-- Current focus: MOD-01 — homepage with 7 sections: Banner → Search → Featured products → Craft villages (làng nghề) → News → Recipes → CTA.
-- Audience: Vietnamese-language end users.
+- Website sản phẩm bánh tráng / bánh đa (Vietnamese rice paper crackers), phát triển theo tài liệu module trong `docs-banh-da-banh-trang/modules/MOD-xx.md`.
+- Workflow: user cung cấp module doc → assistant đọc source hiện có và implement màn hình (CRUD hoặc page) theo module.
+- MOD-01 **đã hoàn thành đầy đủ**: trang chủ `/banh-da` với 7 phần (Banner → Tìm kiếm → Sản phẩm nổi bật → Làng nghề → Tin tức → Công thức → CTA), đủ FUN-01-01 → FUN-01-07.
+- Audience: người dùng cuối tiếng Việt.
 
 ## Brand personality & voice
 
-- Vietnamese-language UI and replies.
-- Warm, craft-heritage ("làng nghề") brand feel; assistant suggested temp brand name "Bánh Tráng Làng" pending user confirmation.
+- UI và trả lời bằng tiếng Việt.
+- Cảm giác thương hiệu ấm, chất thủ công làng nghề; tên tạm "Bánh Tráng Làng" chờ user xác nhận.
 
 ## Visual design & UX direction
 
 - Stack: Vite + React + TS + MUI.
-- Color direction: warm tones — cream (bánh tráng), terracotta/clay, green; explicitly avoid purple.
-- Homepage pattern (from sofa21, closest model): page (`src/pages/<site>.tsx`) → view (`src/sections/<site>/view/`) → static data file → optional store; nav in `config-nav-<site>-pages.tsx`, routes in `src/routes/sections/main.tsx`.
-- MOD-01 homepage sections ordered per doc; content initially static, then read from Supabase with fallback to static data (sofa2-cms-client pattern: client reads published data, falls back if none).
+- Màu: tông ấm — kem (bánh tráng), terracotta/đất nung, xanh lá; tránh tía.
+- Pattern từ sofa21: page (`src/pages/<site>.tsx`) → view (`src/sections/<site>/view/`) → file data tĩnh → optional store; nav trong `config-nav-<site>-pages.tsx`, routes trong `src/routes/sections/main.tsx`.
+- Trang chủ đọc nội dung từ Supabase bằng **kết nối dùng chung của dự án** (không tự tạo kết nối riêng); nếu dữ liệu trống/lỗi thì fallback sang dữ liệu tĩnh để không trắng trang.
 
 ## Decisions, constraints & rationale
 
-- Data persistence via Supabase (`src/lib/supabase.ts` exists; prior CMS migrations in `supabase/migrations/`); homepage content to be stored in a homepage-content table (banner, featured products, villages, news, recipes, CTA).
-- New route at `/` for the bánh tráng homepage; existing pages remain untouched.
-- Repo docs `docs/sofa2-measurement-integrations.md` and `docs/sofa2-source-audit-roadmap.md` are unrelated to this project.
-- Existing sofa21 homepage content is fully static in code, not yet Supabase-connected.
+- Bảng nội dung trang chủ `banh_da_home_blocks` (13 bản ghi mẫu đủ 7 khối, tiếng Việt) và `banh_da_contact_messages` đã áp migration thành công lên DB; contact messages có RLS đúng: khách chỉ gửi được, không đọc được qua kênh công khai.
+- Form CTA ghi dữ liệu xuống DB.
+- Route mới `/banh-da`; các trang cũ giữ nguyên, không sửa.
+- Docs `docs/sofa2-measurement-integrations.md` và `docs/sofa2-source-audit-roadmap.md` không liên quan dự án này.
+- Bảo mật: mọi credential dùng secure storage, không lưu trong code/memory.
 
 ## Open questions & assumptions
 
-- Awaiting user confirmation of brand name; temporary placeholder "Bánh Tráng Làng" in use.
-- Unknown: whether further module docs (MOD-02+) exist or the authentication/role requirements for any admin screens (await module docs; any auth must use secure storage — never store credentials in code or memory).
+- Chờ user xác nhận tên thương hiệu; tạm dùng "Bánh Tráng Làng".
+- Chưa rõ: các module tiếp theo (MOD-02+) có tồn tại không; yêu cầu xác thực/vai trò cho màn hình quản trị (đợi module doc).
+- Việc còn lại thuộc module sau (không phải MOD-01): màn hình quản trị sửa nội dung 7 khối và xem lời nhắn đã nhận.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { CONFIG } from 'src/config-global';
+import { supabase } from 'src/integrations/supabase/client';
 
 import heroImg from 'src/assets/banh-da-home/hero-rice-paper.webp';
 import craftImg from 'src/assets/banh-da-home/craft-village.webp';
@@ -196,8 +196,6 @@ const fallbackCta = {
 
 async function fetchBlocks(): Promise<BanhDaBlock[] | null> {
   try {
-    const { createClient } = await import('@supabase/supabase-js');
-    const supabase = createClient(CONFIG.supabase.url, CONFIG.supabase.key);
     const { data, error } = await supabase
       .from('banh_da_home_blocks')
       .select('*')
@@ -205,7 +203,7 @@ async function fetchBlocks(): Promise<BanhDaBlock[] | null> {
       .order('sort_order');
 
     if (error) return null;
-    return (data ?? []) as BanhDaBlock[];
+    return data ?? [];
   } catch {
     return null;
   }
@@ -352,13 +350,11 @@ export async function sendBanhDaMessage(input: {
   interest: string;
 }): Promise<{ ok: boolean }> {
   try {
-    const { createClient } = await import('@supabase/supabase-js');
-    const supabase = createClient(CONFIG.supabase.url, CONFIG.supabase.key);
     const { error } = await supabase.from('banh_da_contact_messages').insert({
       name: input.name,
       email: input.email,
       message: input.message,
-      interest: input.interest || null,
+      interest: input.interest || '',
     });
     return { ok: !error };
   } catch {
