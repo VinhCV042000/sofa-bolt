@@ -15,16 +15,15 @@ import {
   Wheat,
   X,
 } from 'lucide-react';
-import { createClient } from '@supabase/supabase-js';
-
-import { CONFIG } from 'src/config-global';
+import {
+  useBanhDaContent,
+  sendBanhDaMessage,
+  type BanhDaProduct,
+  type BanhDaStory,
+  type BanhDaRecipe,
+} from './banh-da-data';
 
 import './banh-da-home.css';
-
-const heroImage = 'https://images.pexels.com/photos/13417795/pexels-photo-13417795.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const craftImage = 'https://images.pexels.com/photos/17703539/pexels-photo-17703539.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const featuredImage = 'https://images.pexels.com/photos/2134174/pexels-photo-2134174.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const recipeImage = 'https://images.pexels.com/photos/28201185/pexels-photo-28201185.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
 
 type SearchItem = {
   kind: string;
@@ -34,141 +33,38 @@ type SearchItem = {
   keywords: string;
 };
 
-const slides = [
-  {
-    kicker: 'TỪ HẠT GẠO QUÊ NHÀ',
-    firstLine: 'Mỏng một tấm,',
-    secondLine: 'đậm một miền quê.',
-    description:
-      'Bánh đa, bánh tráng và những câu chuyện nhỏ từ căn bếp Việt — mộc mạc, gần gũi, luôn có cách để ngon hơn.',
-    image: heroImage,
-    imageAlt: 'Tấm bánh tráng gạo được phơi dưới nắng nhẹ',
-    note: 'Vị quê được kể bằng những điều giản dị',
-    target: 'featured',
-    action: 'Khám phá bánh quê',
-  },
-  {
-    kicker: 'BÀN TAY GIỮ NGHỀ',
-    firstLine: 'Một mẻ bánh,',
-    secondLine: 'bao điều thân thuộc.',
-    description:
-      'Từ hạt gạo, làn nước đến nắng trên sân phơi — mỗi công đoạn góp một phần vào hương vị quen mà thương.',
-    image: craftImage,
-    imageAlt: 'Không gian làm nghề bánh truyền thống',
-    note: 'Chuyện nghề bắt đầu từ hạt gạo',
-    target: 'villages',
-    action: 'Ghé thăm làng nghề',
-  },
-  {
-    kicker: 'GỢI Ý MÓN NGON',
-    firstLine: 'Thêm chút lửa,',
-    secondLine: 'thêm chút vui.',
-    description:
-      'Một chiếc bánh giòn rụm, vài nguyên liệu thân quen — món ăn vặt tuổi thơ có thể bắt đầu ngay trong căn bếp nhà mình.',
-    image: recipeImage,
-    imageAlt: 'Món bánh tráng nướng vàng giòn vừa hoàn thành',
-    note: 'Món ngon dễ làm cho buổi xế chiều',
-    target: 'recipes',
-    action: 'Xem công thức',
-  },
-];
-
-const products = [
-  {
-    id: 'banh-da-gao',
-    name: 'Bánh đa gạo nướng',
-    note: 'Thơm giòn · dùng ăn vặt hoặc ăn kèm',
-    tag: 'Bánh quê',
-    price: 'Từ 35.000₫',
-    image: featuredImage,
-    keywords: 'bánh đa gạo nướng giòn thơm',
-  },
-  {
-    id: 'banh-trang-mong',
-    name: 'Bánh tráng mỏng',
-    note: 'Mềm dai · cuốn rau, thịt và món chấm',
-    tag: 'Bánh cuốn',
-    price: 'Từ 29.000₫',
-    image: heroImage,
-    keywords: 'bánh tráng mỏng cuốn mềm dai',
-  },
-  {
-    id: 'banh-da-me',
-    name: 'Bánh đa mè rang',
-    note: 'Bùi thơm · chút mè cho vị thêm vui',
-    tag: 'Mè rang',
-    price: 'Từ 39.000₫',
-    image: craftImage,
-    keywords: 'bánh đa mè rang bùi thơm',
-  },
-];
-
-const stories = [
-  {
-    category: 'CHUYỆN NGHỀ',
-    title: 'Nắng, gió và chiếc bánh nằm yên trên phên tre',
-    excerpt: 'Một lát cắt nhỏ về nhịp làm bánh và những bàn tay tỉ mỉ.',
-    image: craftImage,
-    keywords: 'làng nghề phơi bánh nắng gió phên tre',
-  },
-  {
-    category: 'GÓC BẾP',
-    title: 'Bánh đa quê mình: ăn thế nào cũng thấy thân quen',
-    excerpt: 'Từ món ăn vặt đến bữa cơm nhà, chiếc bánh có nhiều cách để góp vui.',
-    image: featuredImage,
-    keywords: 'bánh đa món ăn bữa cơm quê',
-  },
-  {
-    category: 'MẸO NHỎ',
-    title: 'Giữ bánh giòn lâu bằng vài thói quen đơn giản',
-    excerpt: 'Cách cất bánh gọn gàng để hương vị còn nguyên sau khi mở gói.',
-    image: heroImage,
-    keywords: 'bảo quản bánh giòn cất giữ',
-  },
-];
-
-const recipes = [
-  {
-    title: 'Bánh tráng nướng giòn rụm',
-    subtitle: 'Món xế chiều vui miệng, dễ biến tấu theo khẩu vị nhà mình.',
-    time: '15 phút',
-    image: recipeImage,
-    keywords: 'bánh tráng nướng trứng hành món ăn vặt',
-  },
-];
-
-const searchItems: SearchItem[] = [
-  ...products.map((item) => ({
-    kind: 'Sản phẩm',
-    title: item.name,
-    description: item.note,
-    section: 'featured',
-    keywords: item.keywords,
-  })),
-  {
-    kind: 'Làng nghề',
-    title: 'Từ hạt gạo đến tấm bánh',
-    description: 'Khám phá những công đoạn làm bánh truyền thống.',
-    section: 'villages',
-    keywords: 'làng nghề làm bánh gạo tráng phơi sấy thủ công',
-  },
-  ...stories.map((item) => ({
-    kind: 'Tin & chuyện',
-    title: item.title,
-    description: item.excerpt,
-    section: 'stories',
-    keywords: item.keywords,
-  })),
-  ...recipes.map((item) => ({
-    kind: 'Công thức',
-    title: item.title,
-    description: item.subtitle,
-    section: 'recipes',
-    keywords: item.keywords,
-  })),
-];
-
-const popularSearches = ['bánh tráng nướng', 'bánh đa gạo', 'cách bảo quản'];
+function buildSearchItems(products: BanhDaProduct[], stories: BanhDaStory[], recipes: BanhDaRecipe[]): SearchItem[] {
+  return [
+    ...products.map((item) => ({
+      kind: 'Sản phẩm',
+      title: item.name,
+      description: item.note,
+      section: 'featured',
+      keywords: item.keywords,
+    })),
+    {
+      kind: 'Làng nghề',
+      title: 'Từ hạt gạo đến tấm bánh',
+      description: 'Khám phá những công đoạn làm bánh truyền thống.',
+      section: 'villages',
+      keywords: 'làng nghề làm bánh gạo tráng phơi sấy thủ công',
+    },
+    ...stories.map((item) => ({
+      kind: 'Tin & chuyện',
+      title: item.title,
+      description: item.excerpt,
+      section: 'stories',
+      keywords: item.keywords,
+    })),
+    ...recipes.map((item) => ({
+      kind: 'Công thức',
+      title: item.title,
+      description: item.subtitle,
+      section: 'recipes',
+      keywords: item.keywords,
+    })),
+  ];
+}
 
 function normalizeText(value: string) {
   return value
@@ -183,6 +79,12 @@ function scrollToSection(sectionId: string) {
 }
 
 export default function BanhDaHomepage() {
+  const content = useBanhDaContent();
+  const { slides, products, stories, recipes, popularSearches, village, cta } = content;
+  const searchItems = useMemo(
+    () => buildSearchItems(products, stories, recipes),
+    [products, stories, recipes]
+  );
   const [activeSlide, setActiveSlide] = useState(0);
   const [query, setQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -257,16 +159,15 @@ export default function BanhDaHomepage() {
     setSending(true);
     setSendError('');
 
-    const supabase = createClient(CONFIG.supabase.url, CONFIG.supabase.key);
-    const { error } = await supabase.from('banh_da_contact_messages').insert({
+    const { ok } = await sendBanhDaMessage({
       name: name.trim(),
       email: email.trim(),
       message: message.trim(),
-      interest: interest.trim() || null,
+      interest: interest.trim(),
     });
 
     setSending(false);
-    if (error) {
+    if (!ok) {
       setSendError('Lời nhắn chưa gửi được. Bạn thử lại sau ít phút nhé.');
       return;
     }
@@ -472,7 +373,7 @@ export default function BanhDaHomepage() {
           </div>
           <div className="bd-product-grid">
             {products.map((product, index) => (
-              <article className={`bd-product-card bd-product-card-${index + 1}`} key={product.id}>
+              <article className={`bd-product-card bd-product-card-${index + 1}`} key={product.name}>
                 <button className="bd-product-image" type="button" onClick={() => openContactFor(product.name)} aria-label={`Hỏi thêm về ${product.name}`}>
                   <img src={product.image} alt={product.name} loading="lazy" />
                   <span className="bd-product-tag">{product.tag}</span>
@@ -493,14 +394,14 @@ export default function BanhDaHomepage() {
 
         <section className="bd-craft" id="villages">
           <div className="bd-craft-image-wrap">
-            <img src={craftImage} alt="Không gian làm bánh và những công đoạn thủ công" loading="lazy" />
-            <div className="bd-craft-image-label"><span>✳</span> CHUYỆN TỪ PHÊN BÁNH</div>
+            <img src={village.image} alt="Không gian làm bánh và những công đoạn thủ công" loading="lazy" />
+            <div className="bd-craft-image-label"><span>✳</span> {village.kicker}</div>
             <div className="bd-craft-image-caption">Từ gạo, nước, bàn tay và nắng.</div>
           </div>
           <div className="bd-craft-copy">
             <div className="bd-section-kicker bd-kicker-light"><span>03</span> LÀNG NGHỀ · NẾP NHÀ</div>
-            <h2>Giữ một nghề,<br />giữ <em>một miền thương.</em></h2>
-            <p className="bd-craft-lead">Một tấm bánh mỏng mang theo nhiều điều: mùa gạo, nhịp tay người thợ và khoảng nắng vừa đủ trên sân nhà.</p>
+            <h2>{village.title.split('|')[0]}<br /><em>{village.title.split('|')[1] ?? ''}</em></h2>
+            <p className="bd-craft-lead">{village.description}</p>
             <div className="bd-craft-steps">
               {[
                 ['01', 'Chọn gạo', 'Bắt đầu bằng hạt gạo và cách ngâm vừa tay.'],
@@ -511,7 +412,7 @@ export default function BanhDaHomepage() {
               ))}
             </div>
             <button className="bd-button bd-button-outline" type="button" onClick={() => scrollToSection('stories')}>
-              Đọc thêm chuyện nghề <ArrowRight size={16} />
+              {village.action} <ArrowRight size={16} />
             </button>
           </div>
           <div className="bd-craft-sunburst" aria-hidden="true">✳</div>
@@ -548,16 +449,16 @@ export default function BanhDaHomepage() {
 
         <section className="bd-recipe" id="recipes">
           <div className="bd-recipe-art">
-            <img src={recipeImage} alt="Bánh tráng nướng vàng giòn với nguyên liệu thân quen" loading="lazy" />
+            <img src={recipes[0]?.image} alt="Bánh tráng nướng vàng giòn với nguyên liệu thân quen" loading="lazy" />
             <span className="bd-recipe-art-note">MÓN NHÀ LÀM <i>✳</i></span>
             <span className="bd-recipe-vertical">BẾP LÀNH · SỔ TAY MÓN NGON</span>
           </div>
           <div className="bd-recipe-copy">
             <div className="bd-section-kicker"><span>05</span> CÔNG THỨC DỄ THƯƠNG</div>
             <p className="bd-recipe-script">Món xế chiều hôm nay</p>
-            <h2>Bánh tráng<br /><em>nướng giòn rụm.</em></h2>
-            <p className="bd-recipe-description">Một chiếc bánh, chút trứng, hành và topping bạn thích — làm nhanh, ăn nóng, vui cả nhà.</p>
-            <div className="bd-recipe-stats"><span><Clock3 size={16} /> 15 phút</span><i /> <span><ChefHat size={17} /> Dễ làm</span><i /> <span>2 phần ăn</span></div>
+            <h2>{recipes[0]?.title || 'Bánh tráng nướng'}</h2>
+            <p className="bd-recipe-description">{recipes[0]?.subtitle}</p>
+            <div className="bd-recipe-stats"><span><Clock3 size={16} /> {recipes[0]?.time || '15 phút'}</span><i /> <span><ChefHat size={17} /> {recipes[0]?.tag || 'Dễ làm'}</span><i /> <span>2 phần ăn</span></div>
             <button ref={recipeTriggerRef} className="bd-button bd-button-red" type="button" onClick={openRecipe}>
               Xem công thức <ArrowRight size={17} />
             </button>
@@ -568,9 +469,9 @@ export default function BanhDaHomepage() {
         <section className="bd-contact" id="contact">
           <div className="bd-contact-decoration" aria-hidden="true">✳</div>
           <div className="bd-contact-copy">
-            <div className="bd-section-kicker bd-kicker-light"><span>06</span> CÙNG NHAU KỂ CHUYỆN</div>
-            <h2>Vị quê đi xa,<br /><em>nhờ người thương kể.</em></h2>
-            <p>Bạn muốn hỏi về sản phẩm, chia sẻ câu chuyện làng nghề hay gợi ý một món ngon? Để lại lời nhắn nhé.</p>
+            <div className="bd-section-kicker bd-kicker-light"><span>06</span> {cta.kicker}</div>
+            <h2>{cta.title.split('|')[0]}<br /><em>{cta.title.split('|')[1] ?? ''}</em></h2>
+            <p>{cta.description}</p>
             <div className="bd-contact-signoff"><span className="bd-contact-spark">✦</span><span>Thân tình từ<br /><strong>Bếp Lành</strong></span></div>
           </div>
           <form className="bd-contact-form" onSubmit={handleContactSubmit}>
