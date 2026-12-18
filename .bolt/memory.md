@@ -2,30 +2,31 @@
 
 ## Product intent & audience
 
-- Website Bánh đa/Bánh tráng (Vietnamese rice paper/cake craft village products), Vietnamese-language audience.
-- Implementing MOD-01 (Trang chủ) per spec, route `/banh-da`, with 7 functions FUN-01-01…07: banner slider, search (with suggestions, popular keywords, diacritic-insensitive), featured product grid, craft village section (3-step bánh making), news, recipe modal, contact message form.
+- User is building a Vietnamese rice paper/crisp cracker ("bánh tráng / bánh đa") product-line website, driven by module design docs (`docs-banh-da-banh-trang/modules/MOD-xx.md`).
+- Workflow: user provides a module doc → assistant analyzes existing source and implements the screen (CRUD or page) per module.
+- Current focus: MOD-01 — homepage with 7 sections: Banner → Search → Featured products → Craft villages (làng nghề) → News → Recipes → CTA.
+- Audience: Vietnamese-language end users.
 
 ## Brand personality & voice
 
-- Rustic, traditional craft-village feel; Vietnamese UI copy; friendly tone for community messaging ("Gửi lời nhắn").
+- Vietnamese-language UI and replies.
+- Warm, craft-heritage ("làng nghề") brand feel; assistant suggested temp brand name "Bánh Tráng Làng" pending user confirmation.
 
 ## Visual design & UX direction
 
-- Real photography sourced from Pexels (replaces local mockup images).
-- Banner with 3 rotating slides; search with live suggestions; modal window for recipe content; product grid with price labels.
-- Demo/pricing/news content marked as illustrative placeholder on page.
+- Stack: Vite + React + TS + MUI.
+- Color direction: warm tones — cream (bánh tráng), terracotta/clay, green; explicitly avoid purple.
+- Homepage pattern (from sofa21, closest model): page (`src/pages/<site>.tsx`) → view (`src/sections/<site>/view/`) → static data file → optional store; nav in `config-nav-<site>-pages.tsx`, routes in `src/routes/sections/main.tsx`.
+- MOD-01 homepage sections ordered per doc; content initially static, then read from Supabase with fallback to static data (sofa2-cms-client pattern: client reads published data, falls back if none).
 
 ## Decisions, constraints & rationale
 
-- Supabase is the project's backend; connection via environment variables (already configured in project).
-- Contact form writes to a new Supabase table — insert-only, not publicly readable (write-only from public page).
-- Form shows submitting state plus success/error feedback.
-- Routing: pages registered in a route table with lazy imports; `/banh-da` added for MOD-01.
-- Dependencies: `lucide-react` was missing from the main project; added for icons.
-- Build must pass; verified after changes.
+- Data persistence via Supabase (`src/lib/supabase.ts` exists; prior CMS migrations in `supabase/migrations/`); homepage content to be stored in a homepage-content table (banner, featured products, villages, news, recipes, CTA).
+- New route at `/` for the bánh tráng homepage; existing pages remain untouched.
+- Repo docs `docs/sofa2-measurement-integrations.md` and `docs/sofa2-source-audit-roadmap.md` are unrelated to this project.
+- Existing sofa21 homepage content is fully static in code, not yet Supabase-connected.
 
 ## Open questions & assumptions
 
-- Product prices and news articles are still placeholder/sample content — real data sourcing pending.
-- Remaining modules beyond MOD-01 not yet implemented.
-- Admin/moderation flow for stored contact messages not yet defined.
+- Awaiting user confirmation of brand name; temporary placeholder "Bánh Tráng Làng" in use.
+- Unknown: whether further module docs (MOD-02+) exist or the authentication/role requirements for any admin screens (await module docs; any auth must use secure storage — never store credentials in code or memory).

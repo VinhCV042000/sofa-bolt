@@ -35,6 +35,7 @@ import { sofa9PagesNavData } from 'src/layouts/config-nav-sofa9-pages';
 import { sofa5PagesNavData } from 'src/layouts/config-nav-sofa5-pages';
 import { sofa20PagesNavData } from 'src/layouts/config-nav-sofa20-pages';
 import { sofa21PagesNavData } from 'src/layouts/config-nav-sofa21-pages';
+import { banhtrangNavData } from 'src/layouts/config-nav-banhtrang';
 import { sofa10PagesNavData } from 'src/layouts/config-nav-sofa10-pages';
 import { sofa11PagesNavData } from 'src/layouts/config-nav-sofa11-pages';
 import { sofa12PagesNavData } from 'src/layouts/config-nav-sofa12-pages';
@@ -872,6 +873,7 @@ const Sofa20PagesPage = lazy(() => import('src/pages/sofa20-pages'));
 const Sofa21Page = lazy(() => import('src/pages/sofa21'));
 const BanhDaPage = lazy(() => import('src/pages/banh-da'));
 const Sofa21PagesPage = lazy(() => import('src/pages/sofa21-pages'));
+const BanhTrangPage = lazy(() => import('src/pages/banhtrang'));
 const Sofa19PagesPage = lazy(() => import('src/pages/sofa19-pages'));
 
 export function Router() {
@@ -1150,6 +1152,17 @@ export function Router() {
         <Suspense fallback={<SplashScreen />}>
           <MainLayout data={{ nav: sofa21PagesNavData }}>
             <Sofa21PagesPage />
+          </MainLayout>
+        </Suspense>
+      ),
+    },
+
+    {
+      path: '/banhtrang',
+      element: (
+        <Suspense fallback={<SplashScreen />}>
+          <MainLayout data={{ nav: banhtrangNavData }}>
+            <BanhTrangPage />
           </MainLayout>
         </Suspense>
       ),
